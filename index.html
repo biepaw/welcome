@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Welcome</title>
+  <style>
+    :root {
+      --navy-950: #020b17;
+      --navy-900: #06182b;
+      --navy-800: #0a2940;
+      --teal: #34e5cf;
+      --cyan: #65d8ff;
+      --white: #f6fbff;
+      --muted: #bad0dc;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #01060d;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      position: relative;
+      isolation: isolate;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 72% 22%, rgba(52, 229, 207, .17), transparent 31%),
+        radial-gradient(circle at 20% 82%, rgba(45, 131, 190, .20), transparent 36%),
+        linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 45%, #083346 100%);
+    }
+
+    .screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .2;
+      background-image:
+        linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+      background-size: 4.5vw 4.5vw;
+      mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 72%, transparent);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      filter: blur(1px);
+    }
+
+    .orb--top {
+      width: 34%;
+      aspect-ratio: 1;
+      top: -25%;
+      right: -9%;
+      border: 1px solid rgba(101, 216, 255, .24);
+      box-shadow: 0 0 7vw rgba(52, 229, 207, .10), inset 0 0 4vw rgba(52, 229, 207, .08);
+    }
+
+    .orb--bottom {
+      width: 22%;
+      aspect-ratio: 1;
+      left: -8%;
+      bottom: -18%;
+      background: rgba(29, 148, 160, .08);
+      border: 1px solid rgba(52, 229, 207, .18);
+      box-shadow: 0 0 8vw rgba(19, 132, 157, .13);
+    }
+
+    .frame {
+      position: absolute;
+      inset: 3.8%;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mark {
+      display: flex;
+      align-items: center;
+      gap: .8vw;
+      color: var(--muted);
+      font-size: clamp(9px, .78vw, 18px);
+      font-weight: 650;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .mark__symbol {
+      width: clamp(19px, 1.65vw, 38px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(101, 216, 255, .48);
+      box-shadow: 0 0 1.1vw rgba(52, 229, 207, .2);
+    }
+
+    .mark__symbol::after {
+      content: "";
+      width: 32%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 1vw rgba(52, 229, 207, .9);
+    }
+
+    .date-block {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clock {
+      font-size: clamp(18px, 2.1vw, 48px);
+      font-weight: 300;
+      letter-spacing: .03em;
+      line-height: 1;
+    }
+
+    .date {
+      margin-top: .45vw;
+      color: var(--muted);
+      font-size: clamp(8px, .72vw, 17px);
+      font-weight: 550;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      align-self: center;
+      max-width: 76%;
+      padding-left: 5.6%;
+      transform: translateY(-1%);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 1vw;
+      margin: 0 0 1.35vw;
+      color: var(--teal);
+      font-size: clamp(9px, .76vw, 18px);
+      font-weight: 700;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 3.1vw;
+      height: 1px;
+      background: linear-gradient(90deg, var(--teal), transparent);
+      box-shadow: 0 0 .7vw rgba(52, 229, 207, .7);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(64px, 10.5vw, 240px);
+      font-weight: 760;
+      letter-spacing: -.065em;
+      line-height: .83;
+      background: linear-gradient(105deg, #ffffff 10%, #d9faff 53%, #70eadc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 1.2vw 2vw rgba(0, 5, 14, .32));
+    }
+
+    .subtitle {
+      margin: 2vw 0 0;
+      color: #eaf8fc;
+      font-size: clamp(20px, 2.35vw, 54px);
+      font-weight: 380;
+      letter-spacing: -.025em;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      gap: 1.2vw;
+      color: var(--muted);
+      font-size: clamp(9px, .86vw, 20px);
+      letter-spacing: .055em;
+    }
+
+    .footer::before {
+      content: "";
+      width: .45vw;
+      min-width: 5px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 .9vw rgba(52, 229, 207, .8);
+    }
+
+    @media (max-aspect-ratio: 4/3) {
+      .hero { max-width: 84%; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .orb--top { animation: breathe 8s ease-in-out infinite alternate; }
+      @keyframes breathe {
+        to { transform: translate(-1.2%, 1.5%) scale(1.035); opacity: .78; }
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="screen" aria-label="Welcome screen">
+    <div class="orb orb--top" aria-hidden="true"></div>
+    <div class="orb orb--bottom" aria-hidden="true"></div>
+
+    <div class="frame">
+      <header class="topbar">
+        <div class="mark" aria-label="Welcome">
+          <span class="mark__symbol" aria-hidden="true"></span>
+          <span>Welcome</span>
+        </div>
+
+        <div class="date-block" aria-live="off">
+          <div class="clock" id="clock">--:--:--</div>
+          <div class="date" id="date">Loading date…</div>
+        </div>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">A warm welcome</p>
+        <h1>WELCOME</h1>
+        <p class="subtitle">We're glad you're here!</p>
+      </section>
+
+      <footer class="footer">Enjoy your visit and have a great day.</footer>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const clockElement = document.getElementById('clock');
+      const dateElement = document.getElementById('date');
+
+      const timeFormatter = new Intl.DateTimeFormat('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+
+      const dateFormatter = new Intl.DateTimeFormat('en-US', {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+
+      function updateDateTime() {
+        const now = new Date();
+        clockElement.textContent = timeFormatter.format(now);
+        dateElement.textContent = dateFormatter.format(now);
+        document.title = `Welcome · ${timeFormatter.format(now)}`;
+      }
+
+      updateDateTime();
+      window.setInterval(updateDateTime, 1000);
+    })();
+  </script>
+</body>
+</html>
